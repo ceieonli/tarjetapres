@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Presentación Digital - EUTIMIO DEL ROSARIO ALVAREZ LÓPEZ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f0f0f0; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .green-gradient { background: linear-gradient(145deg, #5BC71C, #459615); box-shadow: 0 4px 6px rgba(0,0,0,0.15), inset 0 1px 1px rgba(255, 255, 255, 0.3); }
+        .button-3d:active { transform: translateY(2px); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); }
+        .text-custom-green { color: #5BC71C; }
+        .icon-bg { background: linear-gradient(145deg, #5BC71C, #459615); box-shadow: 0 2px 4px rgba(0,0,0,0.2), inset 0 1px 1px rgba(255,255,255,0.2), inset 0 -1px 1px rgba(0,0,0,0.2); }
+        .icon-color { color: #ffffff; }
+        .install-tab-active { border-bottom-width: 2px; border-color: #5BC71C; color: #5BC71C; }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen sm:p-4">
+
+    <div class="w-full sm:max-w-sm mx-auto bg-white rounded-none sm:rounded-3xl overflow-hidden relative shadow-2xl">
+        <a href="#" id="installButton" class="absolute top-4 left-4 z-20 w-12 h-12 bg-black/20 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center text-white"><i class="fas fa-mobile-screen-button text-2xl"></i></a>
+        <a href="tel:+573014205132" class="absolute top-4 right-4 z-20 w-12 h-12 bg-black/20 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center text-white"><i class="fas fa-phone-alt text-2xl"></i></a>
+
+        <div class="relative text-center pb-8 bg-white">
+            <div class="absolute top-0 left-0 w-full h-[320px]">
+                <img src="https://i.postimg.cc/RZHrgYpr/Gemini-Generated-Image-i0b8bwi0b8bwi0b8.png" class="w-full h-full object-cover object-top">
+                <div class="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-white to-transparent"></div>
+            </div>
+            <div class="relative z-10 pt-[280px]">
+                <h1 class="font-playfair text-3xl tracking-widest uppercase text-custom-green mt-2 leading-tight">
+                    <span class="block font-light text-[#0B0B42]">EUTIMIO DEL ROSARIO</span> 
+                    <span class="block font-bold">ALVAREZ LÓPEZ</span>
+                </h1>
+                <p class="text-sm tracking-[0.2em] text-custom-green mt-2 font-medium">Gerente de Proyectos</p>
+                <h2 class="text-2xl font-light text-[#0B0B42] mt-8">¡Bienvenida(o)!</h2>
+            </div>
+        </div>
+
+        <div class="p-6 pt-4 space-y-5 bg-white rounded-b-3xl">
+            <a href="https://wa.me/573014205132" target="_blank" class="relative flex items-center h-14 rounded-full green-gradient button-3d group"><div class="absolute left-0 w-16 h-16 rounded-full flex items-center justify-center icon-bg"><i class="fab fa-whatsapp text-4xl icon-color"></i></div><span class="w-full pl-16 text-center text-white font-medium uppercase">WhatsApp</span></a>
+            <a href="#" id="scheduleButton" class="relative flex items-center h-14 rounded-full green-gradient button-3d group"><div class="absolute left-0 w-16 h-16 rounded-full flex items-center justify-center icon-bg"><i class="fas fa-clock text-3xl icon-color"></i></div><span class="w-full pl-12 text-center text-white font-medium uppercase">Horario</span></a>
+            <a href="#" id="proceduresButton" class="relative flex items-center h-14 rounded-full green-gradient button-3d group"><div class="absolute left-0 w-16 h-16 rounded-full flex items-center justify-center icon-bg"><i class="fas fa-fill-drip text-3xl icon-color -rotate-45"></i></div><span class="w-full pl-12 text-center text-white font-medium uppercase">Procedimientos</span></a>
+            <a href="#" id="qrButton" class="relative flex items-center h-14 rounded-full green-gradient button-3d group"><div class="absolute left-0 w-16 h-16 rounded-full flex items-center justify-center icon-bg"><i class="fas fa-qrcode text-3xl icon-color"></i></div><span class="w-full pl-12 text-center text-white font-medium uppercase">Compartir QR</span></a>
+        </div>
+    </div>
+
+    <div id="schedulePopup" class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-[#FFFBF5] rounded-2xl p-6 shadow-xl relative max-w-sm w-full">
+            <button id="closeSchedulePopup" class="absolute top-2 right-2 text-[#0B0B42] text-2xl">&times;</button>
+            <h3 class="text-2xl font-medium mb-4 font-playfair text-[#0B0B42] text-center">Nuestro Horario</h3>
+            <div class="space-y-3 text-sm">
+                <div class="flex justify-between border-b pb-2"><span>Lunes a Viernes</span> <span>8:00 AM - 7:00 PM</span></div>
+                <div class="flex justify-between"><span>Sábados</span> <span>8:00 AM - 2:00 PM</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="qrPopup" class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-[#FFFBF5] rounded-2xl p-8 text-center shadow-xl relative max-w-xs w-full">
+            <button id="closeQrPopup" class="absolute top-2 right-2 text-[#0B0B42] text-2xl">&times;</button>
+            <h3 class="text-xl font-medium mb-4 font-playfair text-[#0B0B42]">Escanea para Compartir</h3>
+            <img src="https://i.postimg.cc/MpqfXCLR/qr-tarjeta.png" alt="QR Code" class="w-full h-auto">
+        </div>
+    </div>
+
+    <div id="proceduresPopup" class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-[#FFFBF5] rounded-2xl p-6 shadow-xl relative max-w-sm w-full">
+            <button id="closeProceduresPopup" class="absolute top-2 right-2 text-[#0B0B42] text-2xl">&times;</button>
+            <h3 class="text-2xl font-medium mb-4 font-playfair text-[#0B0B42] text-center">Procedimientos</h3>
+            <div class="space-y-2 text-center text-[#0B0B42]">
+                <p>Almuerzos</p>
+                <p>Cenas</p>
+                <p>Jugos</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="installPopup" class="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-[#FFFBF5] rounded-2xl p-6 shadow-xl relative max-w-sm w-full">
+            <button id="closeInstallPopup" class="absolute top-2 right-2 text-[#0B0B42] text-2xl">&times;</button>
+            <h3 class="text-xl font-medium text-center text-[#0B0B42] mb-4">Instalar en Dispositivo</h3>
+            <div class="flex border-b mb-4">
+                <button id="iosTab" class="flex-1 p-2 install-tab-active">iOS</button>
+                <button id="androidTab" class="flex-1 p-2">Android</button>
+            </div>
+            <div id="iosInstructions" class="text-sm">Toca el icono de <strong>Compartir</strong> y selecciona "Añadir a pantalla de inicio".</div>
+            <div id="androidInstructions" class="hidden text-sm">Toca los <strong>tres puntos</strong> y selecciona "Añadir a pantalla de inicio".</div>
+        </div>
+    </div>
+
+    <script>
+        const openPopup = (id) => document.getElementById(id).classList.remove('hidden');
+        const closePopup = (id) => document.getElementById(id).classList.add('hidden');
+
+        document.getElementById('scheduleButton').onclick = (e) => { e.preventDefault(); openPopup('schedulePopup'); };
+        document.getElementById('closeSchedulePopup').onclick = () => closePopup('schedulePopup');
+        
+        document.getElementById('qrButton').onclick = (e) => { 
+            e.preventDefault(); 
+            openPopup('qrPopup'); 
+        };
+        document.getElementById('closeQrPopup').onclick = () => closePopup('qrPopup');
+
+        document.getElementById('proceduresButton').onclick = (e) => { e.preventDefault(); openPopup('proceduresPopup'); };
+        document.getElementById('closeProceduresPopup').onclick = () => closePopup('proceduresPopup');
+
+        document.getElementById('installButton').onclick = (e) => { e.preventDefault(); openPopup('installPopup'); };
+        document.getElementById('closeInstallPopup').onclick = () => closePopup('installPopup');
+
+        document.getElementById('iosTab').onclick = () => {
+            document.getElementById('iosInstructions').classList.remove('hidden');
+            document.getElementById('androidInstructions').classList.add('hidden');
+            document.getElementById('iosTab').classList.add('install-tab-active');
+            document.getElementById('androidTab').classList.remove('install-tab-active');
+        };
+        document.getElementById('androidTab').onclick = () => {
+            document.getElementById('androidInstructions').classList.remove('hidden');
+            document.getElementById('iosInstructions').classList.add('hidden');
+            document.getElementById('androidTab').classList.add('install-tab-active');
+            document.getElementById('iosTab').classList.remove('install-tab-active');
+        };
+    </script>
+</body>
+</html>
